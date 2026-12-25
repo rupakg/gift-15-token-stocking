@@ -55,10 +55,13 @@
 .why { margin: 0; }
 .gifts { margin-top: var(--space-4); padding: var(--space-4) var(--space-5); }
 .gifts-label { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
-.gifts ul { list-style: none; margin: 0; padding: 0; }
-.gifts li + li { margin-top: var(--space-2); }
-.gifts li span { display: block; line-height: 1.45; }
-.gifts a { display: inline-flex; align-items: center; min-height: var(--tap); margin-right: var(--space-2); color: var(--accent); font-weight: 700; }
+.gifts ul { display: grid; gap: var(--space-3); list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.gift-box { display: flex; align-items: center; gap: var(--space-3); height: 100%; min-height: var(--tap); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-2); color: var(--text); text-decoration: none; line-height: 1.4; }
+.gift-box:hover { border-color: var(--accent); }
+.gift-box img { flex: none; width: 3rem; height: 3rem; }
+.gift-box > span { min-width: 0; font-size: var(--text-sm); }
+.gift-box strong { display: block; color: var(--accent); font-size: var(--text-base, 1rem); }
+@media (min-width: 800px) { .gifts ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .lesson-label { margin: var(--space-6) 0 0; font-family: var(--font-body); }
 .lesson-label + .forget { margin-top: var(--space-2); }
 .forget ul { margin: 0; padding-left: 1.2em; max-width: var(--measure); }
