@@ -54,7 +54,13 @@
 .forget .sec-title { font-size: var(--text-xl); margin: 0 0 var(--space-2); }
 .why { margin: 0; }
 .why + .why { margin-top: var(--space-3); }
-.topics { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.topics { display: grid; gap: var(--space-4); margin-top: var(--space-4); align-items: start; }
+details.card summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; cursor: pointer; list-style: none; }
+details.card summary::-webkit-details-marker { display: none; }
+details.card summary::after { content: ""; flex: none; width: 0.6em; height: 0.6em; margin-right: var(--space-1); border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details.card[open] summary::after { transform: rotate(-135deg); }
+details.card summary .sec-title { margin: 0; }
+details.card[open] summary { margin-bottom: var(--space-2); }
 .topic { min-width: 0; }
 .topic .sec-title { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
 .topic p { margin: 0; max-width: none; }

@@ -66,7 +66,7 @@ for (const w of [320, 360, 375, 414, 599, 600, 768, 899, 900, 1100, 1440, 1920, 
       const box = (s) => d.querySelector(s).getBoundingClientRect();
       const vw = d.documentElement.clientWidth;
       const out = [...d.querySelectorAll("body *")].filter(e => { const b = e.getBoundingClientRect(); return b.width > 1 && !e.closest(".skip-link, .visually-hidden") && (b.right > vw + 0.5 || b.left < -0.5); }).map(e => e.tagName + "." + e.getAttribute("class"));
-      const small = [...d.querySelectorAll("button, textarea, input:not([hidden]), .footer-links a, .site-brand")].filter(e => !e.closest(".footer-follow")).filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.height < 43.5 || b.width < 43.5); }).map(e => e.textContent || e.tagName);
+      const small = [...d.querySelectorAll("button, summary, textarea, input:not([hidden]), .footer-links a, .site-brand")].filter(e => !e.closest(".footer-follow")).filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.height < 43.5 || b.width < 43.5); }).map(e => e.textContent || e.tagName);
       const text = box(".pane-text"), meter = box(".pane-meter"), svg = box(".stocking");
       return { scroll: d.documentElement.scrollWidth <= vw, out: out.slice(0, 4), small,
         side: text.left >= meter.right, stacked: text.top >= meter.bottom,
@@ -94,6 +94,8 @@ check(await ev(`!!document.querySelector(".site-footer a[href*='opensource.org']
 check(await ev(`[...document.querySelectorAll(".site-footer a")].every(a => a.target === "_blank" && a.rel.includes("noopener"))`), "footer links open in a new tab");
 check(await ev(`document.getElementById("app-title").textContent === "Token Stocking"`), "title");
 check((await txt("tokens")) === "0" && (await lit()) === "0/0", "starts empty");
+check(await ev(`(() => { const d = [...document.querySelectorAll("details.card")]; return d.length === 8 && d.every(e => !e.open); })()`), "explainer panels start closed");
+check(await ev(`(() => { const d = document.querySelector("details.topic"); d.querySelector("summary").click(); return d.open && d.querySelector("p").getBoundingClientRect().height > 0; })()`), "a heading opens its panel");
 for (const [w, h] of [[320, 568], [375, 667]]) {
   await size(w, h); await open(BASE); await sleep(900);
   await ev(`document.getElementById("text").scrollIntoView({ block: "start" })`); await sample(1); await sleep(900);
