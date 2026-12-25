@@ -53,6 +53,10 @@
 .forget { margin-top: var(--space-4); border-left: 4px solid var(--accent); }
 .forget .sec-title { font-size: var(--text-xl); margin: 0 0 var(--space-2); }
 .why { margin: 0; }
+.lesson-label { margin: var(--space-6) 0 0; font-family: var(--font-body); }
+.lesson-label + .forget { margin-top: var(--space-2); }
+.forget ul { margin: 0; padding-left: 1.2em; max-width: var(--measure); }
+.forget li + li { margin-top: var(--space-2); }
 .why + .why { margin-top: var(--space-3); }
 .topics { display: grid; gap: var(--space-4); margin-top: var(--space-4); align-items: start; }
 details.card summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 44px; cursor: pointer; list-style: none; }
@@ -69,7 +73,7 @@ details.card[open] { padding-bottom: var(--space-4); }
 .topic p + p, .topic p + ul, .topic ul + p { margin-top: var(--space-3); }
 .topic ul { margin: 0; padding-left: 1.2em; }
 .topic li + li { margin-top: var(--space-2); }
-@media (min-width: 700px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .topic:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 700px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fallen { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--over); overflow-wrap: anywhere; }
 .fallen-label { font-weight: 700; }
 
