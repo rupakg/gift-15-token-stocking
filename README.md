@@ -2,7 +2,7 @@
 
 ![Token Stocking preview](og/og.png)
 
-Paste some text and watch a toy stocking fill with **approximate** tokens, the small chunks AI chat tools count text in, then overflow. A quick, friendly way to see why long chats forget. Free, MIT licensed, provided as-is.
+Paste some text and watch a toy stocking fill with **approximate** tokens, the small chunks AI chat tools count text in, then overflow. A quick, friendly way to see why long AI chats forget. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
 
@@ -12,7 +12,7 @@ Try it: [Token Stocking](https://gift-15-token-stocking.vercel.app/)
 
 1. Paste or type text in the box, or press **Add sample text**.
 2. Watch the stocking fill. Each treat stands for about 10 tokens, and the number is marked **Approximate**.
-3. Keep adding text until it overflows. Under **Why long chats forget**, see which text falls out of this toy first.
+3. Keep adding text until it overflows. Under **Why long AI chats forget**, see which text falls out of this toy first. The panels below it explain the context window, token maxxing and how a full AI chat can change the replies.
 4. Press **Clear** to start over.
 5. Press **Share this app** to pass it on.
 

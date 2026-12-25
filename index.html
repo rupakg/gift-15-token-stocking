@@ -5,19 +5,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Token Stocking</title>
-  <meta name="description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long chats forget. Free.">
+  <meta name="description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long AI chats forget. Free.">
   <meta name="theme-color" content="#FBF6EE">
 
   <!-- Open Graph and Twitter. Replace the gift-15-token-stocking host after the Vercel URL exists.
        Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Token Stocking">
-  <meta property="og:description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long chats forget. Free.">
+  <meta property="og:description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long AI chats forget. Free.">
   <meta property="og:image" content="https://gift-15-token-stocking.vercel.app/og/og.png">
   <meta property="og:url" content="https://gift-15-token-stocking.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Token Stocking">
-  <meta name="twitter:description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long chats forget. Free.">
+  <meta name="twitter:description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long AI chats forget. Free.">
   <meta name="twitter:image" content="https://gift-15-token-stocking.vercel.app/og/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -64,7 +64,7 @@
             <g id="spill"></g>
           </svg>
           <p class="fill-line" id="fill-line"></p>
-          <p class="hint">Each treat stands for about 10 tokens. The 500-token size is made up so you can watch it overflow. It is not the limit of any tool or model.</p>
+          <p class="hint">Each treat stands for about 10 tokens. The 500-token size is made up so you can watch it overflow. It is not the limit of any tool or model.<br>The estimate is a rule of thumb for everyday English: about 4 characters per token. Real tools split text in their own ways, and other languages, code and emoji can differ a lot.</p>
           <p class="visually-hidden" role="status" id="announce"></p>
         </section>
 
@@ -81,12 +81,58 @@
       </div>
 
       <div class="forget card">
-        <h2 class="sec-title">Why long chats forget</h2>
-        <p class="why">A chat tool can only look at so much text at once, so in a long chat the oldest parts may be left out or summarized.</p>
+        <h2 class="sec-title">Why long AI chats forget</h2>
+        <p class="why">An AI chat tool can only look at so much text at once, so in a long AI chat the oldest parts may be left out or summarized.</p>
+        <p class="why">Each time you send a message, the tool typically reads the conversation again along with it. So every turn makes the next one bigger, and something eventually has to give. The reply can still sound confident after an early detail is gone.</p>
         <p class="fallen" id="fallen" hidden><span class="fallen-label">In this toy, the oldest text falls out first:</span> <q id="fallen-text"></q></p>
       </div>
 
-      <p class="hint note">The estimate is a rule of thumb for everyday English: about 4 characters per token. Real tools split text in their own ways, and other languages, code and emoji can differ a lot.</p>
+      <div class="topics">
+        <section class="card topic">
+          <h2 class="sec-title">The context window</h2>
+          <p>The <strong>context window</strong> is how much an AI chat tool can look at in one go, counted in tokens. Think of it as the stocking: it holds only so much.</p>
+          <p>It is working space, not long-term memory. Some tools also save notes about you between AI chats, and those notes take up room too.</p>
+        </section>
+        <section class="card topic">
+          <h2 class="sec-title">What fills it up</h2>
+          <p>More than your latest message goes in the stocking:</p>
+          <ul>
+            <li>The tool’s own instructions, which you usually don’t see</li>
+            <li>Your earlier messages and every earlier reply</li>
+            <li>Files, pasted pages and search results</li>
+            <li>The reply being written right now</li>
+          </ul>
+        </section>
+        <section class="card topic">
+          <h2 class="sec-title">How it changes the answers</h2>
+          <ul>
+            <li><strong>Forgotten rules.</strong> “Keep it short” from the first message may stop being followed.</li>
+            <li><strong>Missed details.</strong> A fact buried in the middle of a long paste can be overlooked.</li>
+            <li><strong>Mixed-up topics.</strong> Old drafts and dropped ideas can leak into new answers.</li>
+            <li><strong>Slower, cut-off replies.</strong> A very full AI chat can take longer, stop partway or refuse more text.</li>
+          </ul>
+        </section>
+        <section class="card topic">
+          <h2 class="sec-title">Token maxxing</h2>
+          <p><strong>Token maxxing</strong> is slang for using as many tokens as you can, sometimes as a sign of how much someone uses AI.</p>
+          <p>More tokens is not the same as better answers. Extra text can hide what matters, and it can use up plan limits or add cost. Aim for the <em>right</em> text, not the most.</p>
+        </section>
+        <section class="card topic">
+          <h2 class="sec-title">Replies cost tokens too</h2>
+          <p>An AI chat tool writes its answer a few characters at a time, one token after another. Long answers fill the stocking as well, and then sit in the AI chat for the next turn.</p>
+          <p>Asking for “five bullet points” leaves more room than “tell me everything.”</p>
+        </section>
+        <section class="card topic">
+          <h2 class="sec-title">Pack a lighter stocking</h2>
+          <ul>
+            <li>Start a new AI chat for a new topic.</li>
+            <li>Paste only the part that matters.</li>
+            <li>Put your question and key rules in clear words, and repeat them in a long AI chat.</li>
+            <li>Ask for a short summary, check it, then carry it into a fresh AI chat.</li>
+          </ul>
+        </section>
+      </div>
+
       <noscript><p>This page needs JavaScript to count.</p></noscript>
 
       <div class="share">

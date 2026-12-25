@@ -54,7 +54,7 @@ test("copy shows the Approximate label and names no model, limit or price", () =
   for (const f of ["index.html", "app.js", "README.md", "og/og.svg"]) {
     const t = read(f);
     assert.doesNotMatch(t, /\b(gpt|chatgpt|claude|gemini|llama|mistral|copilot|openai|anthropic)\b/i, f);
-    assert.doesNotMatch(t, /context window|token limit|\$\s?\d|\bpric(e|es|ing)\b|per (million|thousand) tokens/i, f);
+    assert.doesNotMatch(t, /(context window|token limit) (of|is) (about )?\d|\d[\d,.]*\s?(k|m|million|thousand)[- ]?tokens?\b|\d[\d,.]*[- ]tokens? (context|window|limit)|\$\s?\d|\bpric(e|es|ing)\b|per (million|thousand) tokens/i, f);
   }
 });
 
