@@ -47,17 +47,6 @@
     <div class="container app-col">
       <!-- App content -->
       <div class="play">
-        <section class="card pane-text" aria-labelledby="text-label">
-          <label for="text" id="text-label">Paste or type your text</label>
-          <textarea id="text" rows="5" autocomplete="off" spellcheck="false" autocorrect="off" data-gramm="false" aria-describedby="privacy" placeholder="A holiday note, a recipe, a long email..."></textarea>
-          <p class="mini" id="mini" aria-hidden="true">Approximate: 0 tokens</p>
-          <div class="actions">
-            <button type="button" class="btn" id="sample-btn">Add sample text</button>
-            <button type="button" class="btn btn--ghost" id="clear-btn">Clear</button>
-          </div>
-          <p class="hint" id="privacy">This app does not send or save your text. It is counted right here in your browser.</p>
-        </section>
-
         <section class="card pane-meter" aria-labelledby="meter-title" data-state="empty" id="meter">
           <h2 class="visually-hidden" id="meter-title">Your stocking</h2>
           <p class="approx">Approximate</p>
@@ -77,6 +66,17 @@
           <p class="fill-line" id="fill-line"></p>
           <p class="hint">Each treat stands for about 10 tokens. The 500-token size is made up so you can watch it overflow. It is not the limit of any tool or model.</p>
           <p class="visually-hidden" role="status" id="announce"></p>
+        </section>
+
+        <section class="card pane-text" aria-labelledby="text-label">
+          <label for="text" id="text-label">Paste or type your text</label>
+          <textarea id="text" rows="5" autocomplete="off" spellcheck="false" autocorrect="off" data-gramm="false" aria-describedby="privacy" placeholder="A holiday note, a recipe, a long email..."></textarea>
+          <p class="mini" id="mini" aria-hidden="true">Approximate: 0 tokens</p>
+          <div class="actions">
+            <button type="button" class="btn" id="sample-btn">Add sample text</button>
+            <button type="button" class="btn btn--ghost" id="clear-btn">Clear</button>
+          </div>
+          <p class="hint" id="privacy">This app does not send or save your text. It is counted right here in your browser.</p>
         </section>
       </div>
 

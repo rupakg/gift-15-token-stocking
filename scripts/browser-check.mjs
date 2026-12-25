@@ -69,7 +69,7 @@ for (const w of [320, 360, 375, 414, 599, 600, 768, 899, 900, 1100, 1440, 1920, 
       const small = [...d.querySelectorAll("button, textarea, input:not([hidden]), .footer-links a, .site-brand")].filter(e => !e.closest(".footer-follow")).filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.height < 43.5 || b.width < 43.5); }).map(e => e.textContent || e.tagName);
       const text = box(".pane-text"), meter = box(".pane-meter"), svg = box(".stocking");
       return { scroll: d.documentElement.scrollWidth <= vw, out: out.slice(0, 4), small,
-        side: meter.left >= text.right, stacked: meter.top >= text.bottom,
+        side: text.left >= meter.right, stacked: text.top >= meter.bottom,
         svgIn: svg.left >= meter.left && svg.right <= meter.right && svg.bottom <= meter.bottom,
         approx: box(".approx").height > 0 };
     })()`);
