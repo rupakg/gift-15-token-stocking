@@ -17,9 +17,12 @@
 .app-col { max-width: 62rem; }
 .play { display: grid; gap: var(--space-4); }
 .play .card { padding: var(--space-4); }
-#text { display: block; width: 100%; min-height: 9rem; max-height: 60dvh; resize: vertical; line-height: 1.5; }
+#text { display: block; width: 100%; min-height: 8rem; max-height: 60dvh; resize: vertical; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
-.actions .btn { flex: 1 1 8rem; width: auto; }
+.actions .btn { flex: 1 1 5rem; width: auto; padding-inline: var(--space-3); }
+.actions #sample-btn { flex: 3 1 11rem; }
+.mini { margin: var(--space-2) 0 0; color: var(--accent); font-weight: 700; font-size: var(--text-sm); }
+.mini[data-state="over"] { color: var(--over); }
 
 .pane-meter { text-align: center; }
 .pane-meter p { margin-inline: auto; }
@@ -58,6 +61,7 @@
   .play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
   .pane-text { display: flex; flex-direction: column; }
   #text { flex: 1; min-height: 16rem; }
+  .mini { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

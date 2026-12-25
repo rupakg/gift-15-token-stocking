@@ -75,6 +75,9 @@ function update() {
   }[m.state];
   $("fill-line").textContent = line;
   $("meter").dataset.state = m.state;
+  // Phones show the stocking below the fold, so the number is repeated right under the box.
+  $("mini").textContent = `Approximate: ${num(m.tokens)} ${m.tokens === 1 ? "token" : "tokens"}${m.tokens ? `, ${m.over ? "overflowing" : `${m.percent}% full`}` : ""}`;
+  $("mini").dataset.state = m.state;
   show(fill, m.treats);
   show(spill, m.spill);
   const fallen = fallenOut(text);
