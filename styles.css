@@ -58,7 +58,7 @@
 .topic { min-width: 0; }
 .topic .sec-title { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
 .topic p { margin: 0; max-width: none; }
-.topic p + p, .topic p + ul { margin-top: var(--space-3); }
+.topic p + p, .topic p + ul, .topic ul + p { margin-top: var(--space-3); }
 .topic ul { margin: 0; padding-left: 1.2em; }
 .topic li + li { margin-top: var(--space-2); }
 @media (min-width: 700px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .topic:last-child:nth-child(odd) { grid-column: 1 / -1; } }
