@@ -53,10 +53,9 @@
 .forget { margin-top: var(--space-4); border-left: 4px solid var(--accent); }
 .forget .sec-title { font-size: var(--text-xl); margin: 0 0 var(--space-2); }
 .why { margin: 0; }
-.gifts { margin-top: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--surface-2); border-radius: var(--radius-lg); }
-.gifts-label { margin: 0; font-size: var(--text-sm); font-weight: 700; }
-.forget .gifts ul { list-style: none; padding: 0; max-width: none; }
-.forget .gifts li { margin: 0; }
+.gifts { margin-top: var(--space-4); padding: var(--space-4) var(--space-5); }
+.gifts-label { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
+.gifts ul { list-style: none; margin: 0; padding: 0; }
 .gifts a { display: inline-flex; align-items: center; min-height: var(--tap); margin-right: var(--space-2); color: var(--accent); font-weight: 700; }
 .lesson-label { margin: var(--space-6) 0 0; font-family: var(--font-body); }
 .lesson-label + .forget { margin-top: var(--space-2); }
