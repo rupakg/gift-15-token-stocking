@@ -5,3 +5,66 @@
 /* App-specific styles go below. Use token variables only; no hard-coded colors. */
 .share { margin-top: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
 .share input { width: 100%; max-width: 32rem; }
+:root { color-scheme: light; --over: #8A1C1C; }
+[hidden] { display: none !important; }
+.site-main { min-width: 0; max-width: 100%; overflow-x: clip; }
+.lede { color: var(--muted); margin-bottom: 0; }
+.hint { color: var(--muted); font-size: var(--text-sm); line-height: 1.45; margin: var(--space-3) 0 0; }
+.note { margin-top: var(--space-5); }
+.hero-band { margin-bottom: var(--space-5); }
+.hero-art { display: block; width: clamp(68px, 18vw, 92px); margin-bottom: var(--space-3); }
+
+.app-col { max-width: 62rem; }
+.play { display: grid; gap: var(--space-4); }
+.play .card { padding: var(--space-4); }
+#text { display: block; width: 100%; min-height: 9rem; max-height: 60dvh; resize: vertical; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.actions .btn { flex: 1 1 8rem; width: auto; }
+
+.pane-meter { text-align: center; }
+.pane-meter p { margin-inline: auto; }
+.approx { display: inline-block; margin: 0 0 var(--space-2); padding: var(--space-1) var(--space-4); border: 2px dashed var(--accent); border-radius: var(--radius-pill); color: var(--accent); font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.count { margin: 0; line-height: 1.1; }
+.count-num { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.count-unit { color: var(--muted); font-weight: 600; }
+.formula { color: var(--muted); font-size: var(--text-sm); margin: var(--space-1) 0 0; }
+.stocking { display: block; width: 100%; max-width: 22rem; margin: var(--space-2) auto 0; overflow: visible; }
+.floor { fill: var(--surface-2); }
+.loop { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; }
+.sock { fill: var(--accent); }
+.patch { fill: #6F2A11; }
+.cuff { fill: #FFF7EA; stroke: var(--accent); stroke-width: 4; }
+.cuff-trim { stroke: #E3BE6E; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.1 16; }
+.treat .body { stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.treat .shine, .treat .ribbon { fill: none; stroke: #FFFFFF; stroke-width: 3; stroke-linecap: round; }
+.treat--0 .body { fill: #E3BE6E; }
+.treat--1 .body { fill: #6FAF86; }
+.treat--2 .body { fill: #7DB8D6; }
+.treat--3 .body { fill: #FFF1D6; }
+.treat--3 .ribbon { stroke: var(--accent); }
+.treat--4 .body { fill: #D989A8; }
+.treat { opacity: 0; transform: translateY(-22px) scale(0.6); }
+.treat.is-in { opacity: 1; transform: none; }
+.fill-line { font-weight: 700; margin: var(--space-3) auto 0; }
+.pane-meter[data-state="over"] .fill-line, .pane-meter[data-state="over"] .count-num { color: var(--over); }
+
+.forget { margin-top: var(--space-4); border-left: 4px solid var(--accent); }
+.forget .sec-title { font-size: var(--text-xl); margin: 0 0 var(--space-2); }
+.why { margin: 0; }
+.fallen { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--over); overflow-wrap: anywhere; }
+.fallen-label { font-weight: 700; }
+
+@media (min-width: 900px) {
+  .play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .pane-text { display: flex; flex-direction: column; }
+  #text { flex: 1; min-height: 16rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .treat { transition: transform var(--dur-slow) var(--ease-pop), opacity var(--dur-base) var(--ease-out); }
+  .hero-art .hero-mark { animation: hero-drop 0.8s var(--ease-pop) 0.2s both; }
+  @keyframes hero-drop { from { transform: translateY(-10px); opacity: 0; } }
+}
+@media print {
+  .actions, .share, .skip-link { display: none !important; }
+}

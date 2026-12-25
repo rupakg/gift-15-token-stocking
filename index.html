@@ -5,20 +5,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Token Stocking</title>
-  <meta name="description" content="REPLACE: one sentence on what this gift does.">
+  <meta name="description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long chats forget. Free.">
   <meta name="theme-color" content="#FBF6EE">
 
-  <!-- Open Graph and Twitter. Replace the REPLACE_ME host after the Vercel URL exists.
+  <!-- Open Graph and Twitter. Replace the gift-15-token-stocking host after the Vercel URL exists.
        Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Token Stocking">
-  <meta property="og:description" content="REPLACE: one sentence on what this gift does.">
-  <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
-  <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
+  <meta property="og:description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long chats forget. Free.">
+  <meta property="og:image" content="https://gift-15-token-stocking.vercel.app/og/og.png">
+  <meta property="og:url" content="https://gift-15-token-stocking.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Token Stocking">
-  <meta name="twitter:description" content="REPLACE: one sentence on what this gift does.">
-  <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+  <meta name="twitter:description" content="Paste some text and watch a toy stocking fill with approximate tokens, then overflow. A quick way to see why long chats forget. Free.">
+  <meta name="twitter:image" content="https://gift-15-token-stocking.vercel.app/og/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -33,18 +33,63 @@
   <main class="site-main" id="main" tabindex="-1">
     <div class="hero-band">
       <div class="container container--narrow">
+        <svg class="hero-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M17 10 H41 V32 C41 36 43 37 47 38 C59 41 59 58 46 60 C39 61 31 61 24 58 C18 55 17 51 17 44 Z" fill="var(--accent)"/>
+<rect x="13" y="5" width="32" height="12" rx="4" fill="#FFF7EA" stroke="var(--accent)" stroke-width="2.5"/>
+<g class="hero-mark"><circle cx="29" cy="27" r="5" fill="#E3BE6E"/><circle cx="31" cy="42" r="5" fill="#A9D8B8"/><circle cx="44" cy="49" r="5" fill="#A9D3E8"/></g>
+        </svg>
         <p class="eyebrow" id="gift-eyebrow"></p>
         <h1 class="fx-fade-rise" id="app-title">Token Stocking</h1>
-        <p class="fx-fade-rise" style="--i: 1">REPLACE: what this gift does, in a sentence or two.</p>
+        <p class="fx-fade-rise lede" style="--i: 1">Paste some text and watch a little stocking fill up with tokens, the small chunks AI chat tools count text in. Keep going and it overflows.</p>
       </div>
     </div>
-    <div class="container container--narrow">
-      <!-- App content goes here -->
 
-      <p class="data-as-of" id="data-as-of" hidden></p>
+    <div class="container app-col">
+      <!-- App content -->
+      <div class="play">
+        <section class="card pane-text" aria-labelledby="text-label">
+          <label for="text" id="text-label">Paste or type your text</label>
+          <textarea id="text" rows="8" autocomplete="off" spellcheck="false" autocorrect="off" data-gramm="false" aria-describedby="privacy" placeholder="A holiday note, a recipe, a long email..."></textarea>
+          <div class="actions">
+            <button type="button" class="btn" id="sample-btn">Add sample text</button>
+            <button type="button" class="btn btn--ghost" id="clear-btn">Clear</button>
+          </div>
+          <p class="hint" id="privacy">This app does not send or save your text. It is counted right here in your browser.</p>
+        </section>
+
+        <section class="card pane-meter" aria-labelledby="meter-title" data-state="empty" id="meter">
+          <h2 class="visually-hidden" id="meter-title">Your stocking</h2>
+          <p class="approx">Approximate</p>
+          <p class="count"><span class="count-num" id="tokens">0</span> <span class="count-unit">tokens, roughly</span></p>
+          <p class="formula" id="formula"></p>
+          <svg class="stocking" viewBox="0 0 360 390" aria-hidden="true" focusable="false">
+            <ellipse cx="190" cy="378" rx="168" ry="9" class="floor"/>
+            <path class="loop" d="M222 66 C222 20 266 20 262 58 C260 72 244 74 232 70"/>
+            <path class="sock" d="M112 80 H228 V212 C228 232 240 240 260 248 L292 260 C332 278 328 338 282 350 C250 358 202 358 166 349 C124 338 112 314 112 276 Z"/>
+            <path class="patch" d="M112 292 C140 292 160 318 160 347 C128 336 114 320 112 292 Z"/>
+            <path class="patch" d="M294 261 C268 282 268 326 290 347 C325 333 329 283 294 261 Z"/>
+            <g id="treats"></g>
+            <rect class="cuff" x="100" y="60" width="140" height="40" rx="14"/>
+            <path class="cuff-trim" d="M112 80 H228"/>
+            <g id="spill"></g>
+          </svg>
+          <p class="fill-line" id="fill-line"></p>
+          <p class="hint">Each treat stands for about 10 tokens. The 500-token size is made up so you can watch it overflow. It is not the limit of any tool or model.</p>
+          <p class="visually-hidden" role="status" id="announce"></p>
+        </section>
+      </div>
+
+      <div class="forget card">
+        <h2 class="sec-title">Why long chats forget</h2>
+        <p class="why">A chat tool can only look at so much text at once, so in a long chat the oldest parts may be left out or summarized.</p>
+        <p class="fallen" id="fallen" hidden><span class="fallen-label">In this toy, the oldest text falls out first:</span> <q id="fallen-text"></q></p>
+      </div>
+
+      <p class="hint note">The estimate is a rule of thumb for everyday English: about 4 characters per token. Real tools split text in their own ways, and other languages, code and emoji can differ a lot.</p>
+      <noscript><p>This page needs JavaScript to count.</p></noscript>
 
       <div class="share">
-        <button type="button" class="btn" id="share-btn">Share this gift</button>
+        <button type="button" class="btn btn--ghost" id="share-btn">Share this app</button>
         <p class="data-as-of" id="share-status" role="status" aria-live="polite"></p>
         <input id="share-fallback" type="text" readonly hidden aria-label="Link to copy">
       </div>
