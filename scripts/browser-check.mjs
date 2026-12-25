@@ -66,7 +66,7 @@ for (const w of [320, 360, 375, 414, 599, 600, 768, 899, 900, 1100, 1440, 1920, 
       const box = (s) => d.querySelector(s).getBoundingClientRect();
       const vw = d.documentElement.clientWidth;
       const out = [...d.querySelectorAll("body *")].filter(e => { const b = e.getBoundingClientRect(); return b.width > 1 && !e.closest(".skip-link, .visually-hidden") && (b.right > vw + 0.5 || b.left < -0.5); }).map(e => e.tagName + "." + e.getAttribute("class"));
-      const small = [...d.querySelectorAll("button, summary, textarea, input:not([hidden]), .footer-links a, .site-brand")].filter(e => !e.closest(".footer-follow")).filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.height < 43.5 || b.width < 43.5); }).map(e => e.textContent || e.tagName);
+      const small = [...d.querySelectorAll("button, summary, textarea, input:not([hidden]), .footer-links a, .gifts a, .site-brand")].filter(e => !e.closest(".footer-follow")).filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.height < 43.5 || b.width < 43.5); }).map(e => e.textContent || e.tagName);
       const text = box(".pane-text"), meter = box(".pane-meter"), svg = box(".stocking");
       return { scroll: d.documentElement.scrollWidth <= vw, out: out.slice(0, 4), small,
         side: text.left >= meter.right, stacked: text.top >= meter.bottom,
