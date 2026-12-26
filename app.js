@@ -67,16 +67,17 @@ function update() {
   const m = measure(text);
   $("tokens").textContent = num(m.tokens);
   $("formula").textContent = `${num(m.chars)} ${m.chars === 1 ? "character" : "characters"} \u00F7 ${CHARS_PER_TOKEN}, rounded up`;
+  const percent = m.percent || "less than 1";
   const line = {
     empty: "The stocking is empty.",
-    filling: `${m.percent}% of this toy stocking.`,
+    filling: m.percent ? `${m.percent}% of this toy stocking.` : "Less than 1% of this toy stocking.",
     full: "This toy stocking is full.",
     over: `Overflowing: about ${num(m.over)} ${m.over === 1 ? "token" : "tokens"} more than the toy stocking holds.`,
   }[m.state];
   $("fill-line").textContent = line;
   $("meter").dataset.state = m.state;
   // On phones the stocking can be off screen while typing, so the number is repeated under the box.
-  $("mini").textContent = `Approximate: ${num(m.tokens)} ${m.tokens === 1 ? "token" : "tokens"}${m.tokens ? `, ${m.over ? "overflowing" : `${m.percent}% full`}` : ""}`;
+  $("mini").textContent = `Approximate: ${num(m.tokens)} ${m.tokens === 1 ? "token" : "tokens"}${m.tokens ? `, ${m.over ? "overflowing" : `${percent}% full`}` : ""}`;
   $("mini").dataset.state = m.state;
   show(fill, m.treats);
   show(spill, m.spill);

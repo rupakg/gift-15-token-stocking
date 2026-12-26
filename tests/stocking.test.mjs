@@ -64,9 +64,18 @@ test("copy labels the count approximate and names no model, limit or price", () 
   assert.match(html, /class="count-unit">tokens, approximately</);
   for (const f of ["index.html", "app.js", "README.md", "og/og.svg"]) {
     const t = read(f);
-    assert.doesNotMatch(t, /\b(gpt|chatgpt|claude|gemini|llama|mistral|copilot|openai|anthropic)\b/i, f);
+    assert.doesNotMatch(t, /\b(gpt|chatgpt|claude|gemini|llama|mistral|copilot|openai|anthropic|sonnet|opus|grok|deepseek|qwen)\b|\bgpt-?\d/i, f);
     assert.doesNotMatch(t, /(context window|token limit) (of|is) (about )?\d|\d[\d,.]*\s?(k|m|million|thousand)[- ]?tokens?\b|\d[\d,.]*[- ]tokens? (context|window|limit)|\$\s?\d|\bpric(e|es|ing)\b|per (million|thousand) tokens/i, f);
   }
+});
+
+test("the visible page text quotes no large token figures", () => {
+  const limit = /\d{1,3}(,\d{3})+|\b\d{4,}\b|\b\d+(\.\d+)?\s?([km]\b|thousand|million)/i;
+  const visible = readFileSync(new URL("../index.html", import.meta.url), "utf8")
+    .replace(/<!--[\s\S]*?-->|<svg[\s\S]*?<\/svg>/g, " ")
+    .replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(visible, limit);
+  for (const bad of ["128K context window", "up to 200,000", "8192 tokens", "1M tokens"]) assert.match(bad, limit);
 });
 
 test("pasted text is not stored or sent", () => {

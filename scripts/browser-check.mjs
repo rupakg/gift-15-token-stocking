@@ -106,6 +106,8 @@ for (const [w, h] of [[320, 568], [375, 667]]) {
 await size(375, 800); await open(BASE); await sleep(900);
 await type("a".repeat(1000)); await sleep(100);
 check((await txt("tokens")) === "250" && (await lit()) === "25/0" && (await txt("fill-line")).startsWith("50%"), "half full at 1,000 characters");
+await type("hi");
+check((await txt("fill-line")) === "Less than 1% of this toy stocking." && (await txt("mini")).includes("less than 1% full"), "a near-empty stocking never reads 0%");
 await type("a".repeat(2000));
 check((await txt("tokens")) === "500" && (await lit()) === "50/0" && (await txt("fill-line")) === "This toy stocking is full." && await ev(`document.getElementById("fallen").hidden`), "exactly full");
 await type("OLDEST " + "a".repeat(2345 - 7));
