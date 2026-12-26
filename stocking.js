@@ -30,13 +30,20 @@ export function measure(text) {
   };
 }
 
-// In this toy the oldest text (the start) falls out first. Returns a short sample of what no longer fits.
+// In this toy the oldest text (the start) falls out first. Returns the text that dropped out most
+// recently, so the sample keeps moving as more is added. A leading ellipsis means more fell before it.
 export function fallenOut(text) {
   const extra = countChars(text) - CAPACITY_TOKENS * CHARS_PER_TOKEN;
   if (extra <= 0) return "";
-  const take = Math.min(extra, EXCERPT_CHARS);
-  const sample = Array.from(text.slice(0, take * 2)).slice(0, take).join("").replace(/\s+/g, " ").trim();
-  return sample && (extra > take ? `${sample}\u2026` : sample);
+  let end = 0;
+  for (let n = 0; n < extra; n++) end += text.codePointAt(end) > 0xFFFF ? 2 : 1;
+  const points = Array.from(text.slice(Math.max(0, end - EXCERPT_CHARS * 2), end));
+  let sample = points.slice(-EXCERPT_CHARS).join("");
+  const cut = extra > EXCERPT_CHARS;
+  // Start on a whole word when there is one to drop back to.
+  if (cut) sample = sample.replace(/^\S*\s+(?=\S)/, "");
+  sample = sample.replace(/\s+/g, " ").trim();
+  return sample && (cut ? `\u2026${sample}` : sample);
 }
 
 // Outline of the inside of the stocking (SVG viewBox 0 0 360 390), used to place the treats.

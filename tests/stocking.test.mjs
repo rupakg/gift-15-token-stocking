@@ -34,7 +34,18 @@ test("the oldest text is what falls out", () => {
   assert.equal(fallenOut("a".repeat(2000)), "");
   assert.equal(fallenOut("OLD" + "a".repeat(2000)), "OLD");
   assert.equal(fallenOut("first\n\nline " + "b".repeat(1999)), "first line");
-  assert.equal(fallenOut("x".repeat(5000)), `${"x".repeat(90)}\u2026`);
+  assert.equal(fallenOut("x".repeat(5000)), `\u2026${"x".repeat(90)}`);
+});
+
+test("the fallen sample moves on as more text is added", () => {
+  const words = Array.from({ length: 600 }, (_, i) => `w${i}`).join(" ");
+  const before = fallenOut(words);
+  const after = fallenOut(`${words} ${"more ".repeat(60)}`);
+  assert.notEqual(after, before);
+  assert.match(before, /^\u2026w\d+ /);
+  const last = (s) => Number(s.match(/w(\d+)/g).at(-1).slice(1));
+  assert.ok(last(after) > last(before), "later words have now dropped out");
+  assert.equal(fallenOut("\u{1F381}".repeat(2100)), `\u2026${"\u{1F381}".repeat(90)}`);
 });
 
 test("the toy stocking has a spot for every treat, filled from the toe up", () => {

@@ -109,9 +109,13 @@ check((await txt("tokens")) === "250" && (await lit()) === "25/0" && (await txt(
 await type("a".repeat(2000));
 check((await txt("tokens")) === "500" && (await lit()) === "50/0" && (await txt("fill-line")) === "This toy stocking is full." && await ev(`document.getElementById("fallen").hidden`), "exactly full");
 await type("OLDEST " + "a".repeat(2345 - 7));
-check((await txt("tokens")) === "587" && (await lit()) === "50/9" && (await txt("fill-line")).includes("87 tokens more") && (await txt("fallen-text")).startsWith("OLDEST"), "overflow spills and the oldest text falls out");
+check((await txt("tokens")) === "587" && (await lit()) === "50/9" && (await txt("fill-line")).includes("87 tokens more") && (await txt("fallen-text")).startsWith("\u2026aaa"), "overflow spills and the oldest text falls out");
+await type("w ".repeat(1000) + "FIRSTGONE " + "a".repeat(2000));
+const gone = await txt("fallen-text");
+await type("w ".repeat(1000) + "FIRSTGONE " + "a".repeat(2000) + " more".repeat(40));
+check((await txt("fallen-text")) !== gone, "the fallen sample updates as text is added");
 await type("<img src=x onerror=alert(1)> ".repeat(100));
-check(await ev(`!document.querySelector("#fallen img") && document.getElementById("fallen-text").textContent.startsWith("<img")`), "pasted markup stays text");
+check(await ev(`!document.querySelector("#fallen img") && document.getElementById("fallen-text").textContent.includes("<img")`), "pasted markup stays text");
 check(await ev(`document.documentElement.scrollWidth <= innerWidth`), "no horizontal scroll with long unbroken text");
 await type("a".repeat(2000000)); await sleep(300);
 check((await txt("tokens")) === "500,000" && (await lit()) === "50/16", "two million characters still counts");
