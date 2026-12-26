@@ -25,6 +25,7 @@
 
 .pane-meter { text-align: center; }
 .pane-meter p { margin-inline: auto; }
+.pane-meter .meter-note { text-align: justify; hyphens: auto; }
 .count { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: var(--space-2); margin: 0; line-height: 1.1; }
 .count-num { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 700; font-variant-numeric: tabular-nums; }
 .count-unit { color: var(--muted); font-weight: 600; }
