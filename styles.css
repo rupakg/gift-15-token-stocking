@@ -62,7 +62,7 @@
 .gift-box > span { min-width: 0; font-size: var(--text-sm); }
 .gift-box strong { display: block; color: var(--accent); font-size: var(--text-base, 1rem); }
 @media (min-width: 800px) { .gifts ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.lesson-label { margin: var(--space-6) 0 0; font-family: var(--font-body); }
+.lesson-label { margin: var(--space-6) 0 0; font-family: var(--font-body); font-weight: 700; }
 .lesson-label + .forget { margin-top: var(--space-2); }
 .forget ul { margin: 0; padding-left: 1.2em; max-width: var(--measure); }
 .forget li + li { margin-top: var(--space-2); }
