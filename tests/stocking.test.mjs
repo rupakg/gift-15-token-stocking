@@ -47,10 +47,10 @@ test("the toy stocking has a spot for every treat, filled from the toe up", () =
   for (const [i, a] of spots.entries()) for (const b of spots.slice(i + 1)) assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 22.9, "treats do not collide");
 });
 
-test("copy shows the Approximate label and names no model, limit or price", () => {
+test("copy labels the count approximate and names no model, limit or price", () => {
   const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
   const html = read("index.html");
-  assert.match(html, /class="approx"[^>]*>Approximate</);
+  assert.match(html, /class="count-unit">tokens, approximately</);
   for (const f of ["index.html", "app.js", "README.md", "og/og.svg"]) {
     const t = read(f);
     assert.doesNotMatch(t, /\b(gpt|chatgpt|claude|gemini|llama|mistral|copilot|openai|anthropic)\b/i, f);

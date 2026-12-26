@@ -71,12 +71,12 @@ for (const w of [320, 360, 375, 414, 599, 600, 768, 899, 900, 1100, 1440, 1920, 
       return { scroll: d.documentElement.scrollWidth <= vw, out: out.slice(0, 4), small,
         side: text.left >= meter.right, stacked: text.top >= meter.bottom,
         svgIn: svg.left >= meter.left && svg.right <= meter.right && svg.bottom <= meter.bottom,
-        approx: box(".approx").height > 0 };
+        approx: box(".count-unit").height > 0 };
     })()`);
     const tag = `${w}px ${fill ? "overflowing" : "empty"}`;
     check(r.scroll && r.out.length === 0, `${tag}: nothing past the edges ${JSON.stringify(r.out)}`);
     check(r.small.length === 0, `${tag}: tap targets >= 44px ${JSON.stringify(r.small)}`);
-    check((w >= 900 ? r.side : r.stacked) && r.svgIn && r.approx, `${tag}: panes ${w >= 900 ? "side by side" : "stacked"}, stocking inside its card, Approximate shown`);
+    check((w >= 900 ? r.side : r.stacked) && r.svgIn && r.approx, `${tag}: panes ${w >= 900 ? "side by side" : "stacked"}, stocking inside its card, approximate label shown`);
   }
 }
 

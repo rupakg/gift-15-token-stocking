@@ -11,7 +11,7 @@ Try it: [Token Stocking](https://gift-15-token-stocking.vercel.app/)
 ## How to use
 
 1. Paste or type text in the box, or press **Add sample text**.
-2. Watch the stocking fill. Each treat stands for about 10 tokens, and the number is marked **Approximate**.
+2. Watch the stocking fill. Each treat stands for about 10 tokens, and the number is shown as **approximately** that many tokens.
 3. Keep adding text until it overflows. Under **Why long AI chats forget**, see which text falls out of this toy first. The panels below it (tap a heading to open one) explain the context window, compaction, saving to memory, progressive disclosure, token maxxing and how a full AI chat can change the replies.
 4. Press **Clear** to start over.
 5. Press **Share this app** to pass it on.
